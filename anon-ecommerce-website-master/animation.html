@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Logo Ripple</title>
+  <style>
+    body {
+      background: #f2f9ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .ripple-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 8px 20px rgba(0, 105, 150, 0.2);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .ripple-box:hover {
+      transform: scale(1.03);
+    }
+
+    .ripple-box img {
+      display: block;
+      width: 300px;
+      height: auto;
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: rgba(0, 170, 255, 0.3);
+      animation: ripple-animation 0.8s ease-out;
+      pointer-events: none;
+      box-shadow: 0 0 12px rgba(0, 170, 255, 0.5);
+    }
+
+    @keyframes ripple-animation {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ripple-box" onclick="createRipple(event)">
+  <img src="./assets/images/logo/animation.png" alt="Shopping Logo">
+</div>
+
+<script>
+  document.querySelector('.ripple-box').addEventListener('click', function(e) {
+  const rippleBox = this;
+  const ripple = document.createElement('span');
+  ripple.classList.add('ripple');
+
+  // Calculate position relative to the element
+  const rect = rippleBox.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  ripple.style.left = `${x}px`;
+  ripple.style.top = `${y}px`;
+
+  rippleBox.appendChild(ripple);
+
+  // Remove the ripple element after the animation
+  ripple.addEventListener('animationend', () => {
+    ripple.remove();
+  });
+});
+</script>
+
+</body>
+</html>
